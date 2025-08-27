@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FlashCards Pro - Interactive Learning Game</title>
+    <meta
+      name="description"
+      content="Master any subject with interactive flashcards. Flip, learn, and track your progress with our modern learning platform."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <!-- Font Awesome for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="container">
+        <div class="header-content">
+          <div class="logo">
+            <i class="fas fa-brain"></i>
+            <span>FlashCards Pro</span>
+          </div>
+
+          <div class="header-controls">
+            <div class="search-container">
+              <input
+                type="text"
+                id="searchInput"
+                placeholder="Search topics..."
+                class="search-input"
+              />
+              <i class="fas fa-search search-icon"></i>
+            </div>
+
+            <div class="level-display">
+              <span class="level-label">Level:</span>
+              <span class="level-number" id="currentLevel">1</span>
+              <div class="level-progress">
+                <div class="level-progress-fill" id="levelProgressFill"></div>
+              </div>
+            </div>
+
+            <div class="topic-filter">
+              <select id="topicSelect" class="topic-select">
+                <option value="all">All Topics</option>
+                <option value="math">Mathematics</option>
+                <option value="science">Science</option>
+                <option value="history">History</option>
+                <option value="language">Language</option>
+                <option value="english">English Language</option>
+                <option value="russian">Russian Language</option>
+              </select>
+            </div>
+
+            <button
+              id="themeToggle"
+              class="theme-toggle"
+              aria-label="Toggle theme"
+            >
+              <i class="fas fa-moon"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+      <div class="container">
+        <!-- Progress Section -->
+        <section class="progress-section">
+          <div class="progress-header">
+            <h1>Your Learning Journey</h1>
+            <p>Track your progress and master new concepts</p>
+          </div>
+
+          <div class="progress-container">
+            <div class="progress-info">
+              <span class="progress-text">Level Progress</span>
+              <span class="progress-percentage" id="progressPercentage"
+                >0%</span
+              >
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-stats">
+              <span id="completedCards">0</span> of
+              <span id="totalCards">20</span> cards completed in current level
+            </div>
+            <div class="level-info">
+              <span class="level-description" id="levelDescription"
+                >Beginner Level - Basic concepts and fundamentals</span
+              >
+            </div>
+          </div>
+        </section>
+
+        <!-- Flashcards Grid -->
+        <section class="flashcards-section">
+          <div class="flashcards-grid" id="flashcardsGrid">
+            <!-- Flashcards will be dynamically generated here -->
+          </div>
+        </section>
+
+        <!-- Controls Section -->
+        <section class="controls-section">
+          <div class="controls">
+            <button id="resetBtn" class="btn btn-secondary">
+              <i class="fas fa-redo"></i>
+              Reset Progress
+            </button>
+            <button id="shuffleBtn" class="btn btn-primary">
+              <i class="fas fa-random"></i>
+              Shuffle Cards
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>FlashCards Pro</h3>
+            <p>Making learning interactive and engaging</p>
+          </div>
+
+          <div class="footer-section">
+            <h4>Features</h4>
+            <ul>
+              <li><a href="#progress">Progress Tracking</a></li>
+              <li><a href="#topics">Multiple Topics</a></li>
+              <li><a href="#interactive">Interactive Cards</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-section">
+            <h4>Connect</h4>
+            <div class="social-links">
+              <a href="#" aria-label="Twitter"
+                ><i class="fab fa-twitter"></i
+              ></a>
+              <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+              <a href="#" aria-label="LinkedIn"
+                ><i class="fab fa-linkedin"></i
+              ></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>
+            &copy; 2024 FlashCards Pro. Made with
+            <i class="fas fa-heart"></i> for learners worldwide.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Flashcard Template (hidden) -->
+    <template id="flashcardTemplate">
+      <div class="flashcard" data-topic="">
+        <div class="flashcard-inner">
+          <!-- Front Side -->
+          <div class="flashcard-front">
+            <div class="card-content">
+              <h3 class="card-question"></h3>
+              <div class="card-topic"></div>
+            </div>
+          </div>
+
+          <!-- Back Side -->
+          <div class="flashcard-back">
+            <div class="card-content">
+              <h3 class="card-answer"></h3>
+              <div class="options-container">
+                <!-- Multiple choice options will be added here -->
+              </div>
+              <div class="feedback" style="display: none">
+                <i class="feedback-icon"></i>
+                <span class="feedback-text"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
